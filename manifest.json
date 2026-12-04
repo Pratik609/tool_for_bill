@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Portal Bill Autofiller2",
+  "version": "2.1",
+  "description": "Autofills ERP billing forms directly from bill PDFs and images using Gemini",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "*://erp.iiserkol.ac.in/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://erp.iiserkol.ac.in/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
